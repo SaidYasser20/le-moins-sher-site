@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité – Lé Moins Sher</title>
+<style>
+  body { margin: 0; background: #F5F6F2; color: #15201C; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { color: #0A4537; font-size: 28px; } h2 { color: #0E5E4A; font-size: 20px; margin-top: 32px; }
+  .carte { background: #fff; border-radius: 16px; padding: 16px 20px; }
+  .petit { color: #56625D; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Confidentialité et données personnelles</h1>
+<p class="petit">Application « Lé Moins Sher » – comparateur indépendant des prix des courses à La Réunion. Dernière mise à jour : 28 novembre 2026.</p>
+
+<div class="carte">
+<p><strong>En bref :</strong> l'appli marche sans compte. On collecte le minimum, on ne vend rien, il n'y a pas de publicité, et ta position n'est jamais enregistrée.</p>
+</div>
+
+<h2>Ce que l'appli utilise</h2>
+<ul>
+  <li><strong>Sans compte</strong> : rien n'est envoyé à notre serveur à part la lecture des prix. Ta liste de courses reste sur ton téléphone.</li>
+  <li><strong>Avec un compte</strong> (facultatif) : ton adresse e-mail (pour te connecter par code), un pseudo si tu en choisis un, tes points, ta liste de courses, tes votes, les produits que tu suis et tes réglages de notifications. Ton e-mail et ton pseudo ne sont jamais montrés aux autres.</li>
+  <li><strong>Prix relevés</strong> : prix, magasin, date et éventuellement une photo du produit ou de l'étiquette. Ils sont publics mais <strong>anonymes</strong> : personne ne voit qui les a relevés.</li>
+  <li><strong>Position</strong> : utilisée une seule fois, quand tu la demandes, pour trouver le magasin ou la commune la plus proche. Elle n'est <strong>jamais enregistrée</strong>. Pour proposer les magasins voisins, une position arrondie (~100 m) est envoyée à OpenStreetMap (Overpass).</li>
+  <li><strong>Photos</strong> : redimensionnées et envoyées <strong>sans métadonnées</strong> (pas de lieu, pas de date de l'appareil).</li>
+  <li><strong>Notifications</strong> : si tu les actives, un identifiant de notification du téléphone (jeton Expo) est gardé pour t'envoyer les alertes.</li>
+  <li><strong>Code-barres</strong> : seul le code-barres est envoyé à Open Food Facts pour trouver le nom et la photo du produit.</li>
+</ul>
+
+<h2>Qui reçoit ces données</h2>
+<ul>
+  <li><strong>Supabase</strong> : hébergement de la base de données et des photos.</li>
+  <li><strong>Expo</strong> : envoi des notifications.</li>
+  <li><strong>Open Food Facts</strong> et <strong>OpenStreetMap</strong> : comme décrit plus haut.</li>
+</ul>
+<p>Aucune donnée n'est vendue ni utilisée pour de la publicité.</p>
+
+<h2>Tes droits</h2>
+<p>Tu peux à tout moment modifier ton pseudo, corriger ou supprimer tes relevés, et <strong>supprimer ton compte</strong> depuis l'appli : <em>Profil › Ton compte › Supprimer mon compte</em>. Tout ce qui est personnel est alors effacé ; les prix relevés restent, sans lien avec toi.</p>
+<p>Pour toute question ou demande (accès, rectification, suppression) : <a href="mailto:lemoinssher.contact@gmail.com"><strong>lemoinssher.contact@gmail.com</strong></a>. Tu peux aussi saisir la CNIL (cnil.fr).</p>
+
+<h2>Sources des prix</h2>
+<p>Les prix viennent des relevés des utilisateurs, de sites de drive publics et d'<a href="https://prices.openfoodfacts.org">Open Prices</a> (licence ODbL). Les photos de produits viennent en partie d'<a href="https://world.openfoodfacts.org">Open Food Facts</a> (CC BY-SA).</p>
+</main>
+</body>
+</html>
