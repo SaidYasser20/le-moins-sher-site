@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lé Moins Sher</title>
+<meta name="description" content="Compare les prix des courses à La Réunion avec Lé Moins Sher.">
+<style>
+  body { margin: 0; background: #EDF3F0; color: #1C1C1E; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 16px; text-align: center; }
+  h1 { font-size: 34px; margin: 0 0 24px; } .vert { color: #0A4537; } .orange { color: #B4510E; }
+  .carte { background: #fff; border-radius: 20px; padding: 24px 20px; margin-bottom: 20px; }
+  .nom { font-size: 20px; font-weight: 700; margin: 0; }
+  .prix { font-size: 40px; font-weight: 800; color: #0E5E4A; margin: 8px 0 0; }
+  .magasin { color: #6B6B70; margin: 4px 0 0; }
+  .bouton { display: block; min-height: 56px; line-height: 56px; border-radius: 16px; margin: 12px 0;
+            font-weight: 700; text-decoration: none; font-size: 18px; }
+  .principal { background: #0E5E4A; color: #fff; }
+  .secondaire { background: #fff; color: #0E5E4A; border: 2px solid #0E5E4A; line-height: 52px; }
+  .petit { color: #6B6B70; font-size: 15px; }
+  a { color: #0E5E4A; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="vert">Lé Moins</span> <span class="orange">Sher</span></h1>
+
+  <!-- Le produit partagé (rempli à partir du lien ; vide si le lien ne donne rien) -->
+  <div class="carte" id="carte" hidden>
+    <p class="nom" id="nom"></p>
+    <p class="prix" id="prix"></p>
+    <p class="magasin" id="magasin"></p>
+  </div>
+
+  <!-- Ouvre la fiche du produit dans l'appli (si elle est installée) -->
+  <a class="bouton principal" id="ouvrir" href="appcourses://">Ouvrir dans l'appli</a>
+  <!-- Pas encore l'appli : la télécharger -->
+  <a class="bouton secondaire" id="telecharger" href="index.html">Télécharger l'appli</a>
+  <p class="petit">Compare les prix des courses à La Réunion. Gratuit.<br>Sur iPhone : bientôt disponible.</p>
+  <p class="petit"><a href="index.html">Lé Moins Sher</a></p>
+</main>
+<script>
+  // Lien de téléchargement de l'appli Android (à remplacer par la page Google Play quand elle existera)
+  var LIEN_ANDROID = "https://expo.dev/artifacts/eas/Ehnu3VKBiCssQZfpAbIObw4lBE21qTodTjMTCyCzdoA.apk";
+  document.getElementById("telecharger").href = LIEN_ANDROID;
+
+  // Les informations viennent du lien partagé : ?id=…&n=nom&p=prix&m=magasin
+  var params = new URLSearchParams(location.search);
+  var id = params.get("id") || "";
+  // L'identifiant d'un produit ne contient que des lettres, chiffres et tirets : sinon on l'ignore
+  if (/^[0-9a-zA-Z-]{1,64}$/.test(id)) {
+    document.getElementById("ouvrir").href = "appcourses://produit/" + id;
+  }
+  // textContent (et pas innerHTML) : le texte du lien est affiché tel quel, jamais exécuté
+  var nom = (params.get("n") || "").slice(0, 120);
+  if (nom) {
+    document.getElementById("nom").textContent = nom;
+    document.getElementById("prix").textContent = (params.get("p") || "").slice(0, 20);
+    document.getElementById("magasin").textContent = (params.get("m") || "").slice(0, 120);
+    document.getElementById("carte").hidden = false;
+    document.title = nom + " · Lé Moins Sher";
+  }
+</script>
+</body>
+</html>
